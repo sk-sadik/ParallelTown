@@ -35,6 +35,22 @@ services:
 
       # LLM is optional; `none` keeps the demo fully offline.
       - key: AEGIS_LLM_PROVIDER
-        value: none
+        value: "none"
       - key: GROQ_API_KEY
+        sync: false
+
+      # --- Optional: OpenAI-compatible LLM keys (if AEGIS_LLM_PROVIDER != none) ---
+      - key: AEGIS_LLM_API_KEY
+        sync: false
+      - key: AEGIS_GROQ_API_KEY
+        sync: false
+      - key: AEGIS_GEMINI_API_KEY
+        sync: false
+      - key: AEGIS_ANTHROPIC_API_KEY
+        sync: false
+      - key: AEGIS_LLM_MODEL
+        sync: false
+      - key: AEGIS_GROQ_MODEL
+        sync: false
+      - key: AEGIS_GROQ_BASE_URL
         sync: false
