@@ -219,16 +219,6 @@ This project is part of the **AegisGrid Twin** initiative. See `IMPLEMENTATION_R
 
 ---
 
-## 👥 Team Roles
-
-| Name | Focus |
-|---|---|
-| **Nikhil** | Visual standards, 14 reference tiles, `style_bible.json`, scenarios/traps, pitch assets |
-| **Sadik** | 3D frontend: Three.js / React Three Fiber, 4×2 viewport grid, 5 UI tabs |
-| **Husamuddin** | Backend & physics: FastAPI engine, IEC 60076-7 thermal model, guardrail, planner, replay store |
-
----
-
 ## 🙏 Acknowledgments
 
 - Contract-driven development (`contract/api_contract.json` is the single source of truth)
