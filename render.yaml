@@ -8,10 +8,11 @@ services:
     name: paralleltown-api
     runtime: python
     plan: free
-    # Build/start run from the repository root so `../contract/api_contract.json`
-    # (read by app/main.py) is present. The whole repo is cloned by Render.
-    buildCommand: pip install -r backend/requirements.txt
-    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    # Root Directory set to backend/ since this is a monorepo with frontend/
+    # at the repo root. Render will run all commands from backend/.
+    rootDirectory: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
