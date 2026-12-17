@@ -1,0 +1,40 @@
+# Render blueprint — AegisGrid / ParallelTown backend (FastAPI + WebSocket)
+#
+# Keep exactly ONE instance: session state, replay records and the Telegram
+# long-poll offset live in process memory, and Telegram allows a single
+# getUpdates consumer per bot token.
+services:
+  - type: web
+    name: paralleltown-api
+    runtime: python
+    plan: free
+    # Build/start run from the repository root so `../contract/api_contract.json`
+    # (read by app/main.py) is present. The whole repo is cloned by Render.
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+
+      # Telegram starts OFF: opening the deployed site never messages the
+      # manager until the dashboard switch is turned on.
+      - key: AEGIS_TELEGRAM_ENABLED
+        value: "0"
+      - key: AEGIS_TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: AEGIS_TELEGRAM_CHAT_ID
+        sync: false
+
+      # Set to the deployed frontend origin (comma list allowed).
+      - key: AEGIS_VENUE_ORIGIN
+        sync: false
+      # Optional: match Vercel preview deployments, e.g. https://.*\.vercel\.app
+      - key: AEGIS_CORS_ORIGIN_REGEX
+        sync: false
+
+      # LLM is optional; `none` keeps the demo fully offline.
+      - key: AEGIS_LLM_PROVIDER
+        value: none
+      - key: GROQ_API_KEY
+        sync: false
